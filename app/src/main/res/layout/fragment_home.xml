@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_primary"
+    android:fitsSystemWindows="false">
+
+    <!-- Custom Header implementation using AppBarLayout for scroll mechanics but styled manually -->
+    <!-- Custom Header implementation using AppBarLayout for scroll mechanics but styled manually -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="420dp"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:contentScrim="@color/earth_dark_forest">
+
+            <!-- HERO IMAGE (Parallax) -->
+            <ImageView
+                android:id="@+id/heroBanner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/hero_banner" 
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.7" />
+
+            <!-- Dark Gradient Overlay for text readability -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#66000000" />
+
+            <!-- TEXT CONTENT -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="@dimen/spacing_medium"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.3">
+
+                <TextView
+                    android:id="@+id/tvLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="HOME"
+                    android:textColor="@color/nature_faded_gold"
+                    android:letterSpacing="0.3"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toTopOf="@id/textViewWelcomeMessage"
+                    android:layout_marginBottom="8dp"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/textViewWelcomeMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_medium"
+                    android:text="WELCOME"
+                    style="@style/TextAppearance.EcoStay.Display"
+                    android:textSize="56sp"
+                    android:textColor="@color/nature_silk"
+                    android:lineSpacingMultiplier="0.9"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="24sp"
+                    app:autoSizeMaxTextSize="56sp"
+                    app:autoSizeStepGranularity="2sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toTopOf="@id/welcome_subtitle"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:id="@+id/welcome_subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Find your perfect stay."
+                    style="@style/TextAppearance.EcoStay.Body"
+                    android:textColor="@color/nature_sand"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="@dimen/spacing_large"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Minimal Toolbar for nav icon override -->
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                android:layout_marginTop="32dp" />
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- MAIN SCROLL CONTENT using Custom Parallax View -->
+    <com.example.ecostayretreat.ui.ParallaxScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background_primary"
+        android:overScrollMode="never"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="100dp">
+
+            <!-- ASYMMETRIC ACTION GRID -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/spacing_medium">
+
+                <!-- Primary Action Card (BOOK) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBookRoom"
+                    android:layout_width="0dp"
+                    android:layout_height="240dp"
+                    android:layout_marginEnd="@dimen/spacing_small"
+                    app:cardBackgroundColor="@color/earth_stone_grey"
+                    app:cardCornerRadius="@dimen/card_corner_radius_large"
+                    app:cardElevation="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/guideline_vertical"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="20dp">
+
+                        <ImageView
+                            android:id="@+id/ivRoom"
+                            android:layout_width="72dp"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="16dp"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentEnd="true"
+                            android:src="@drawable/room"
+                            app:tint="#33FFFFFF" />
+
+                        <TextView
+                            android:id="@+id/tvStay"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="STAY"
+                            android:textSize="12sp"
+                            android:letterSpacing="0.2"
+                            android:textColor="@color/nature_terracotta"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="30dp"/>
+
+                        <TextView
+                            android:id="@+id/tvRooms"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Rooms"
+                            style="@style/TextAppearance.EcoStay.Display"
+                            android:textSize="24sp"
+                            android:layout_alignParentBottom="true"/>
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideline_vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.6" />
+
+                <!-- Secondary Action Card (SERVICES) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardExploreServices"
+                    android:layout_width="0dp"
+                    android:layout_height="240dp"
+                    android:layout_marginStart="@dimen/spacing_small"
+                    app:cardBackgroundColor="@color/nature_sand"
+                    app:cardCornerRadius="@dimen/card_corner_radius_small"
+                    app:cardElevation="0dp"
+                    app:layout_constraintStart_toEndOf="@id/cardBookRoom"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:src="@drawable/spa" android:contentDescription="@null" app:tint="@color/earth_charcoal" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Services"
+                            android:textColor="@color/earth_charcoal"
+                            android:layout_marginTop="16dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1"/>
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- EDITORIAL LIST TITLE -->
+            <TextView
+                android:id="@+id/attractions_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Activities"
+                style="@style/TextAppearance.EcoStay.Display"
+                android:textSize="32sp"
+                android:layout_marginStart="@dimen/spacing_medium"
+                android:layout_marginTop="@dimen/spacing_large" />
+                
+             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Popular activities for you."
+                style="@style/TextAppearance.EcoStay.Body"
+                android:textSize="14sp"
+                android:layout_marginStart="@dimen/spacing_medium"
+                android:alpha="0.6"/>
+
+            <!-- HORIZONTAL LIST -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/attractionsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_standard"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/spacing_medium"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_attraction" />
+
+            <!-- FULL WIDTH MANIFESTO CARD -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardGreenInitiatives"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_marginHorizontal="@dimen/spacing_medium"
+                android:layout_marginTop="@dimen/spacing_xlarge"
+                app:cardBackgroundColor="@color/earth_dark_forest"
+                app:cardCornerRadius="@dimen/card_corner_radius_large"
+                app:cardElevation="0dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <!-- Background Image -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/green" />
+
+                    <!-- Darkening Overlay -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#80000000" />
+
+                    <!-- Bottom Gradient Anchor -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/gradient_overlay" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="@dimen/spacing_medium">
+
+                        <TextView
+                            android:id="@+id/manifestoLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="OUR MISSION"
+                            android:textColor="@color/nature_faded_gold"
+                            android:textSize="10sp"
+                            app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="8sp"
+                            app:autoSizeMaxTextSize="10sp"
+                            app:autoSizeStepGranularity="1sp"
+                            android:letterSpacing="0.2"
+                            android:textStyle="bold"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <TextView
+                            android:id="@+id/manifestoTitle"
+                            style="@style/TextAppearance.EcoStay.Display"
+                            android:layout_width="263dp"
+                            android:layout_height="103dp"
+                            android:layout_marginTop="8dp"
+                            android:lineSpacingMultiplier="0.85"
+                            android:text="ECO-FRIENDLY\nINITIATIVES"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="24sp"
+                            app:autoSizeMaxTextSize="32sp"
+                            app:autoSizeMinTextSize="12sp"
+                            app:autoSizeStepGranularity="2sp"
+                            app:autoSizeTextType="uniform"
+                            app:layout_constraintEnd_toStartOf="@+id/manifesto_guideline_vertical"
+                            app:layout_constraintHorizontal_bias="0.0"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/manifestoLabel" />
+
+                        <androidx.constraintlayout.widget.Guideline
+                            android:id="@+id/manifesto_guideline_vertical"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            app:layout_constraintGuide_percent="0.6" />
+
+                        <com.example.ecostayretreat.ui.EcoButton
+                            android:id="@+id/btnReadManifesto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="44dp"
+                            android:text="Learn More"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+            
+            <!-- OFFER STRIP - Hidden/Subtle -->
+            <LinearLayout
+                 android:id="@+id/cardSpecialOffer"
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:orientation="horizontal"
+                 android:padding="@dimen/spacing_medium"
+                 android:gravity="center"
+                 android:alpha="0.5">
+                 <TextView
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:text="An Exclusive Invitation Awaits"
+                     android:textColor="@color/text_secondary_sans"
+                     android:textSize="12sp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.example.ecostayretreat.ui.ParallaxScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

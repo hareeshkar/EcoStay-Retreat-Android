@@ -1,0 +1,64 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme: NoActionBar by default for custom headers -->
+    <style name="Theme.EcoStayRetreat" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/earth_dark_forest</item>
+        <item name="colorPrimaryVariant">@color/earth_black_pearl</item>
+        <item name="colorOnPrimary">@color/nature_silk</item>
+        <item name="colorSecondary">@color/nature_terracotta</item>
+        <item name="colorSecondaryVariant">@color/nature_faded_gold</item>
+        <item name="colorOnSecondary">@color/earth_black_pearl</item>
+        
+        <!-- Status Bar Configuration -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item> <!-- Dark background, light icons -->
+
+        <!-- General Window Style -->
+        <item name="android:windowBackground">@color/background_primary</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+        
+        <!-- Typography Defaults -->
+        <item name="android:fontFamily">sans-serif-light</item>
+    </style>
+
+    <!-- Overlay Theme for transparent components -->
+    <style name="ThemeOverlay.EcoStay" parent="">
+        <!-- Default overlay properties if needed -->
+    </style>
+
+    <style name="ThemeOverlay.EcoStay.Glass" parent="ThemeOverlay.EcoStay">
+        <item name="android:background">@color/input_background_glass</item>
+    </style>
+    
+    <!-- Text Styles -->
+    <style name="TextAppearance.EcoStay.Display" parent="TextAppearance.AppCompat.Display1">
+        <item name="android:textColor">@color/text_primary_serif</item>
+        <item name="android:textSize">@dimen/type_display_large</item>
+        <item name="android:fontFamily">serif</item> <!-- Fallback to Serif -->
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="TextAppearance.EcoStay.Body" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textColor">@color/text_secondary_sans</item>
+        <item name="android:textSize">@dimen/type_body_standard</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+    </style>
+
+    <!-- DatePicker Dialog Theme -->
+    <style name="DialogTheme" parent="Theme.MaterialComponents.Dialog">
+        <item name="colorPrimary">@color/nature_faded_gold</item>
+        <item name="colorOnPrimary">@color/earth_black_pearl</item>
+        <item name="colorSurface">@color/earth_stone_grey</item>
+        <item name="colorOnSurface">@color/nature_silk</item>
+        <item name="android:textColorPrimary">@color/nature_silk</item>
+        <item name="android:textColorSecondary">@color/nature_sand</item>
+    </style>
+
+    <!-- Bottom Navigation Text Style -->
+    <style name="NavTextStyle" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+</resources>

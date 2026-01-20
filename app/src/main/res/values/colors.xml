@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deep Earth Palette: Base Tones -->
+    <color name="earth_charcoal">#1A1A1A</color>
+    <color name="earth_black_pearl">#121212</color>
+    <color name="earth_dark_forest">#1E2B25</color>
+    <color name="earth_stone_grey">#2C2C2C</color>
+
+
+    <color name="type_inverse">#EAE9E5</color> <!-- Paper White -->
+    <color name="type_secondary">#7A7875</color> <!-- Stone -->
+    <color name="input_line">#33EAE9E5</color> <!-- 20% White -->
+
+
+    <!-- Deep Earth Palette: Natural Accents -->
+    <color name="nature_silk">#F5F5F0</color>
+    <color name="nature_sand">#E6E2D8</color>
+    <color name="nature_terracotta">#BC6C55</color>
+    <color name="nature_moss">#4A5D4F</color>
+    <color name="nature_faded_gold">#C2B280</color>
+
+    <!-- Semantic: Editorial System -->
+    <color name="background_primary">@color/earth_black_pearl</color>
+    <color name="background_secondary">@color/earth_charcoal</color>
+    <color name="background_overlay">#80000000</color> <!-- 50% Black -->
+    
+    <!-- Text Colors -->
+    <color name="text_primary_serif">@color/nature_silk</color>
+    <color name="text_secondary_sans">@color/nature_sand</color>
+    <color name="text_hint_muted">#66F5F5F0</color> <!-- 40% Silk -->
+    <color name="text_accent_warm">@color/nature_terracotta</color>
+
+    <!-- Component Colors -->
+    <color name="input_background_glass">#1AFFFFFF</color> <!-- 10% White -->
+    <color name="input_active_underline">@color/nature_faded_gold</color>
+    <color name="button_primary_fill">@color/nature_moss</color>
+    <color name="button_secondary_outline">@color/nature_silk</color>
+
+    <!-- Legacy / Compat Compatibility (Mapped to new system to prevent crashes) -->
+    <color name="purple_200">@color/nature_terracotta</color>
+    <color name="purple_500">@color/earth_dark_forest</color>
+    <color name="purple_700">@color/earth_black_pearl</color>
+    <color name="teal_200">@color/nature_moss</color>
+    <color name="teal_700">@color/earth_charcoal</color>
+    <color name="black">@color/earth_black_pearl</color>
+    <color name="white">@color/nature_silk</color>
+
+    <!-- Legacy / Missing Colors (Mapped to new system) -->
+    <color name="primary_dark">@color/earth_black_pearl</color>
+    <color name="primary_variant">@color/earth_dark_forest</color>
+    <color name="secondary">@color/nature_terracotta</color>
+    <color name="secondary_variant">@color/nature_faded_gold</color>
+    <color name="text_primary">@color/nature_silk</color>
+    <color name="text_secondary">@color/nature_sand</color>
+    <color name="background_light">@color/nature_silk</color>
+    <color name="divider">@color/earth_stone_grey</color>
+    <color name="accent">@color/nature_faded_gold</color>
+    <color name="background_paper">@color/nature_silk</color>
+    <color name="error">@color/nature_terracotta</color>
+</resources>

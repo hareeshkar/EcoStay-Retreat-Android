@@ -1,0 +1,54 @@
+<!-- PASTE THIS ENTIRE BLOCK INTO strings.xml -->
+<resources>
+    <string name="app_name">EcoStay Retreat</string>
+
+    <!-- Authentication Screen -->
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="full_name">Full Name</string>
+    <string name="dont_have_account">Don\'t have an account? Register.</string>
+
+    <!-- Validation Errors -->
+    <string name="error_email_required">Email is required</string>
+    <string name="error_invalid_email">Invalid email address</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_login_failed">Login failed. Please check your credentials.</string>
+    <string name="error_password_length">Password must be at least 6 characters</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_rooms">Rooms</string>
+    <string name="nav_services">Services</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Room/Stay Availability -->
+    <string name="available_rooms">Available Rooms</string>
+    <string name="rooms_list_description">List of available rooms</string>
+    <string name="no_rooms_message">No rooms available at the moment.</string>
+    <string name="search_rooms">Search rooms...</string>
+
+    <!-- Services/Activities -->
+    <string name="available_services">Our Services</string>
+    <string name="services_list_description">Relaxing services and activities</string>
+
+    <!-- Profile Screen -->
+    <string name="my_profile">My Profile</string>
+    <string name="my_details">My Details</string>
+    <string name="my_bookings">My Bookings</string>
+    <string name="my_service_reservations">Scheduled Services</string>
+    <string name="logout">Logout</string>
+    <string name="no_bookings_message">You have no active bookings.</string>
+    <string name="no_services_message">No scheduled services found.</string>
+    <string name="profile_details_description">User profile details</string>
+    <string name="bookings_list_description">User bookings list</string>
+    <string name="service_reservations_list_description">User activity reservations list</string>
+    <string name="user_profile_icon">User profile icon</string>
+
+    <!-- Fallback Labels -->
+    <string name="unknown_service">Unknown Service</string>
+    <string name="service_thumbnail">Service thumbnail</string>
+    <string name="unknown_room">Unknown Room</string>
+    <string name="icon_content_description">Icon</string>
+</resources>

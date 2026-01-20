@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/earth_black_pearl"
+    tools:context=".activity.GreenInitiativesActivity">
+
+    <!-- Fixed Hero Section -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar_layout"
+        android:layout_width="match_parent"
+        android:layout_height="560dp"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsing_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:contentScrim="@color/earth_black_pearl"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:titleEnabled="false">
+
+            <!-- Full-Height Image -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.5">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/green_initiatives_banner" />
+
+                <!-- Deep Atmospheric Gradient -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/gradient_overlay" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="350dp"
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/gradient_overlay" />
+            </FrameLayout>
+
+            <!-- Cinematic Editorial Text -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="48dp"
+                android:paddingHorizontal="32dp"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.2">
+
+                <TextView
+                    android:id="@+id/hero_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="INITIATIVES"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.4"
+                    android:textColor="@color/nature_faded_gold"
+                    android:fontFamily="sans-serif-black"
+                    app:layout_constraintBottom_toTopOf="@id/hero_title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:layout_marginBottom="16dp" />
+
+                <TextView
+                    android:id="@+id/hero_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Our Green\nInitiatives"
+                    android:fontFamily="serif"
+                    android:textSize="64sp"
+                    android:lineHeight="68dp"
+                    android:textColor="@color/nature_silk"
+                    android:letterSpacing="-0.03"
+                    app:layout_constraintBottom_toTopOf="@id/hero_subtitle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:layout_marginBottom="24dp" />
+
+                <TextView
+                    android:id="@+id/hero_subtitle"
+                    android:layout_width="260dp"
+                    android:layout_height="wrap_content"
+                    android:text="How we protect the environment through intentional action."
+                    android:textSize="16sp"
+                    android:lineHeight="28dp"
+                    android:textColor="@color/nature_sand"
+                    android:alpha="0.8"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Scrollable Initiative Cards -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="40dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="32dp">
+
+            <!-- Initiative 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:text="01"
+                    android:gravity="center"
+                    android:background="@color/nature_terracotta"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/earth_black_pearl"
+                    android:fontFamily="serif" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Solar Power"
+                    android:fontFamily="serif"
+                    android:textSize="30sp"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/nature_silk" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingMultiplier="1.7"
+                    android:text="Every kilowatt consumed comes from the sun. Our solar infrastructure powers 100% of resort operations—from guest rooms to kitchens—making us completely carbon-neutral in energy consumption."
+                    android:textColor="@color/nature_sand"
+                    android:textSize="16sp"
+                    android:alpha="0.9" />
+
+                <View
+                    android:layout_width="80dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@color/nature_faded_gold"
+                    android:alpha="0.4" />
+            </LinearLayout>
+
+            <!-- Initiative 2 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:text="02"
+                    android:gravity="center"
+                    android:background="@color/nature_terracotta"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/earth_black_pearl"
+                    android:fontFamily="serif" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Rainwater Harvesting"
+                    android:fontFamily="serif"
+                    android:textSize="30sp"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/nature_silk" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingMultiplier="1.7"
+                    android:text="Advanced collection systems capture monsoon rainfall for irrigation and non-potable use. Our underground cisterns hold 50,000 liters, reducing groundwater dependency by 70%."
+                    android:textColor="@color/nature_sand"
+                    android:textSize="16sp"
+                    android:alpha="0.9" />
+
+                <View
+                    android:layout_width="80dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@color/nature_faded_gold"
+                    android:alpha="0.4" />
+            </LinearLayout>
+
+            <!-- Initiative 3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:text="03"
+                    android:gravity="center"
+                    android:background="@color/nature_terracotta"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/earth_black_pearl"
+                    android:fontFamily="serif" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Organic Food"
+                    android:fontFamily="serif"
+                    android:textSize="30sp"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/nature_silk" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingMultiplier="1.7"
+                    android:text="85% of ingredients sourced from organic farms within 30km. We work directly with 12 local farmers, ensuring fair prices and zero pesticides from field to plate."
+                    android:textColor="@color/nature_sand"
+                    android:textSize="16sp"
+                    android:alpha="0.9" />
+
+                <View
+                    android:layout_width="80dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@color/nature_faded_gold"
+                    android:alpha="0.4" />
+            </LinearLayout>
+
+            <!-- Initiative 4 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:text="04"
+                    android:gravity="center"
+                    android:background="@color/nature_terracotta"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/earth_black_pearl"
+                    android:fontFamily="serif" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Plastic-Free"
+                    android:fontFamily="serif"
+                    android:textSize="30sp"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/nature_silk" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingMultiplier="1.7"
+                    android:text="Not a single piece of single-use plastic exists on our grounds. Glass bottles, bamboo toothbrushes, and biodegradable packaging are standard across all guest touchpoints."
+                    android:textColor="@color/nature_sand"
+                    android:textSize="16sp"
+                    android:alpha="0.9" />
+
+                <View
+                    android:layout_width="80dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@color/nature_faded_gold"
+                    android:alpha="0.4" />
+            </LinearLayout>
+
+            <!-- Initiative 5 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:text="05"
+                    android:gravity="center"
+                    android:background="@color/nature_terracotta"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/earth_black_pearl"
+                    android:fontFamily="serif" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Composting"
+                    android:fontFamily="serif"
+                    android:textSize="30sp"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/nature_silk" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingMultiplier="1.7"
+                    android:text="Every scrap of organic waste becomes nutrient-dense compost for our permaculture gardens. Nothing leaves the property—everything cycles back into the soil."
+                    android:textColor="@color/nature_sand"
+                    android:textSize="16sp"
+                    android:alpha="0.9" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ACTIVITY_REGISTER.XML
+    Professional Hotel Booking Registration Form
+    
+    DESIGN: Awwwards-level editorial aesthetic
+    FIELDS: Full Name, Email, Password, Phone, Birthdate
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_secondary"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    tools:context=".activity.RegisterActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_large">
+
+        <!-- Header -->
+        <TextView
+            android:id="@+id/text_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create\nAccount"
+            android:gravity="end"
+            android:minLines="2"
+            style="@style/TextAppearance.EcoStay.Display"
+            android:textColor="@color/text_primary_serif"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="@dimen/spacing_hero_offset" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/text_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Join us for a unique eco-retreat experience."
+            android:textSize="14sp"
+            android:textColor="@color/nature_sand"
+            android:alpha="0.7"
+            app:layout_constraintTop_toBottomOf="@id/text_header"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <!-- Input Container -->
+        <LinearLayout
+            android:id="@+id/input_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@id/text_subtitle"
+            app:layout_constraintBottom_toTopOf="@id/text_login_link"
+            app:layout_constraintVertical_bias="0.35"
+            android:layout_marginTop="32dp">
+
+            <!-- Full Name -->
+            <com.example.ecostayretreat.ui.CinematicInput
+                android:id="@+id/input_full_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:hint="Full Name"
+                android:inputType="textPersonName|textCapWords"
+                android:layout_marginBottom="@dimen/spacing_standard" />
+
+            <!-- Email -->
+            <com.example.ecostayretreat.ui.CinematicInput
+                android:id="@+id/input_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:hint="Email Address"
+                android:inputType="textEmailAddress"
+                android:layout_marginBottom="@dimen/spacing_standard" />
+
+            <!-- Phone Number -->
+            <com.example.ecostayretreat.ui.CinematicInput
+                android:id="@+id/input_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:hint="Phone Number"
+                android:inputType="phone"
+                android:layout_marginBottom="@dimen/spacing_standard" />
+
+            <!-- Birthdate -->
+            <com.example.ecostayretreat.ui.CinematicInput
+                android:id="@+id/input_birthdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:hint="Date of Birth"
+                android:inputType="none"
+                android:focusable="false"
+                android:clickable="true"
+                android:layout_marginBottom="@dimen/spacing_standard" />
+
+            <!-- Password -->
+            <com.example.ecostayretreat.ui.CinematicInput
+                android:id="@+id/input_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:hint="Create Password"
+                android:inputType="textPassword"
+                android:layout_marginBottom="@dimen/spacing_large" />
+
+            <!-- Register Button -->
+            <com.example.ecostayretreat.ui.EcoButton
+                android:id="@+id/button_register"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height_standard"
+                android:text="Sign Up"
+                android:textColor="@color/nature_silk"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- Login Link -->
+        <TextView
+            android:id="@+id/text_login_link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Already have an account? Login"
+            style="@style/TextAppearance.EcoStay.Body"
+            android:textColor="@color/text_accent_warm"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="@dimen/spacing_large" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

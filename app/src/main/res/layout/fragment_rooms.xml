@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FRAGMENT_ROOMS.XML
+    Awwwards-Level Editorial Rooms Gallery
+    
+    DESIGN PHILOSOPHY:
+    - Cinematic, full-bleed hero header with asymmetric editorial typography
+    - Zero default Android patterns - fully custom authored
+    - Aggressive negative space and spatial tension
+    - Dark atmospheric theme with Deep Earth palette
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_primary"
+    android:fitsSystemWindows="false">
+
+    <!-- CINEMATIC HEADER -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:contentScrim="@color/earth_black_pearl"
+            app:titleEnabled="false">
+
+            <!-- Seamless Pure Black Background -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/earth_black_pearl"
+                app:layout_collapseMode="parallax" />
+
+            <!-- EDITORIAL HEADER CONTENT -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="32dp"
+                android:paddingBottom="40dp"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.25">
+
+                <!-- Micro Label -->
+                <TextView
+                    android:id="@+id/label_rooms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ACCOMMODATIONS"
+                    android:textColor="@color/nature_faded_gold"
+                    android:letterSpacing="0.4"
+                    android:textSize="10sp"
+                    android:fontFamily="sans-serif-black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toTopOf="@id/title_rooms"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Large Display Title -->
+                <TextView
+                    android:id="@+id/title_rooms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Rooms"
+                    android:fontFamily="serif"
+                    android:textSize="72sp"
+                    android:textColor="@color/nature_silk"
+                    android:letterSpacing="-0.04"
+                    android:lineSpacingMultiplier="0.8"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toTopOf="@id/subtitle_rooms"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Subtitle -->
+                <TextView
+                    android:id="@+id/subtitle_rooms"
+                    android:layout_width="260dp"
+                    android:layout_height="wrap_content"
+                    android:text="Handcrafted sanctuaries designed for restorative stillness."
+                    android:textColor="@color/nature_sand"
+                    android:textSize="15sp"
+                    android:lineHeight="24dp"
+                    android:alpha="0.75"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ROOMS LIST -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/roomsRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="24dp"
+        android:paddingBottom="120dp"
+        android:paddingHorizontal="24dp"
+        android:overScrollMode="never"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        tools:listitem="@layout/item_room" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

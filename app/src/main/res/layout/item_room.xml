@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ITEM_ROOM.XML
+    Awwwards-Level Editorial Room Card
+    
+    DESIGN PHILOSOPHY:
+    - Text overlay on full bleed image
+    - No scrim, just gradient
+-->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="380dp"
+    android:layout_marginBottom="32dp"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="0dp">
+
+    <FrameLayout
+        android:id="@+id/image_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Room Image (Full Bleed) -->
+        <ImageView
+            android:id="@+id/imageViewRoom"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:transitionName="room_image"
+            tools:src="@drawable/hero_banner" />
+
+        <!-- Bottom Gradient for Text Legibility -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/gradient_overlay" />
+
+        <!-- Availability Badge (Top Left) -->
+        <TextView
+            android:id="@+id/badge_availability"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginTop="24dp"
+            android:layout_marginStart="24dp"
+            android:text="AVAILABLE"
+            android:textSize="9sp"
+            android:letterSpacing="0.2"
+            android:textColor="@color/earth_black_pearl"
+            android:fontFamily="sans-serif-black"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:background="@color/nature_faded_gold" />
+
+        <!-- TEXT CONTENT AREA (Overlay at Bottom) -->
+        <LinearLayout
+            android:id="@+id/content_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="24dp">
+
+            <!-- Room Type -->
+            <TextView
+                android:id="@+id/textViewRoomType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:textSize="28sp"
+                android:textColor="@color/nature_silk"
+                android:letterSpacing="-0.02"
+                android:transitionName="room_title"
+                tools:text="The Forest Suite" />
+
+            <!-- Horizontal Divider Line -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="2dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/nature_faded_gold"
+                android:alpha="0.8" />
+
+            <!-- Price Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- Price Label -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FROM"
+                    android:textSize="9sp"
+                    android:letterSpacing="0.3"
+                    android:textColor="@color/nature_sand"
+                    android:alpha="0.8"
+                    android:layout_marginEnd="8dp" />
+
+                <!-- Price Value -->
+                <TextView
+                    android:id="@+id/textViewRoomPrice"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:textSize="16sp"
+                    android:textColor="@color/nature_terracotta"
+                    android:letterSpacing="0.02"
+                    tools:text="LKR 25,000 / night" />
+
+                <!-- Explore CTA -->
+                <TextView
+                    android:id="@+id/cta_explore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Explore →"
+                    android:textSize="12sp"
+                    android:letterSpacing="0.1"
+                    android:textColor="@color/nature_faded_gold"
+                    android:fontFamily="sans-serif-medium" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+</androidx.cardview.widget.CardView>

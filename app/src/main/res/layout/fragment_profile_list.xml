@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FRAGMENT_PROFILE_LIST.XML
+    Awwwards-Level Editorial List Screen
+    
+    DESIGN: Cinematic header matching Rooms/Activities/Profile aesthetic
+    LANGUAGE: Simple, clear English
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_primary">
+
+    <!-- CINEMATIC HEADER -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:contentScrim="@color/earth_black_pearl"
+            app:titleEnabled="false">
+
+            <!-- Pure Black Background -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/earth_black_pearl"
+                app:layout_collapseMode="parallax" />
+
+            <!-- HEADER CONTENT -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="32dp"
+                android:paddingBottom="24dp"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.25">
+
+                <!-- Micro Label -->
+                <TextView
+                    android:id="@+id/header_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BOOKING HISTORY"
+                    android:textColor="@color/nature_faded_gold"
+                    android:letterSpacing="0.4"
+                    android:textSize="10sp"
+                    android:fontFamily="sans-serif-black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toTopOf="@id/header_title"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Large Display Title -->
+                <TextView
+                    android:id="@+id/header_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="History"
+                    android:fontFamily="serif"
+                    android:textSize="56sp"
+                    android:textColor="@color/nature_silk"
+                    android:letterSpacing="-0.04"
+                    android:lineSpacingMultiplier="0.8"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- LIST CONTENT -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/item_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="24dp"
+        android:paddingBottom="120dp"
+        android:paddingHorizontal="24dp"
+        android:overScrollMode="never"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_booking" />
+
+    <!-- EMPTY STATE -->
+    <LinearLayout
+        android:id="@+id/empty_state_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="48dp"
+        android:visibility="gone"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        tools:visibility="visible">
+
+        <!-- Divider -->
+        <View
+            android:layout_width="80dp"
+            android:layout_height="2dp"
+            android:background="@color/nature_faded_gold"
+            android:alpha="0.3"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Empty State Title -->
+        <TextView
+            android:id="@+id/empty_state_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No bookings yet"
+            android:fontFamily="serif"
+            android:textSize="24sp"
+            android:textColor="@color/nature_silk"
+            android:alpha="0.6" />
+
+        <!-- Sub-message -->
+        <TextView
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Your booking history will appear here once you make your first reservation."
+            android:textSize="14sp"
+            android:textColor="@color/nature_sand"
+            android:alpha="0.5"
+            android:gravity="center"
+            android:lineHeight="22dp" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

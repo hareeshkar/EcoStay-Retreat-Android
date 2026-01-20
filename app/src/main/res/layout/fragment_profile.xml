@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_primary"
+    tools:context=".fragment.ProfileFragment">
+
+    <!-- 1. CINEMATIC APP BAR -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="360dp"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:contentScrim="@color/earth_black_pearl"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+            app:titleEnabled="false">
+
+            <!-- PARALLAX LAYER 1: Background Shade -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/earth_charcoal"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.5"/>
+
+            <!-- PARALLAX LAYER 2: Hero Image (Subtle) -->
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/hero_banner"
+                android:scaleType="centerCrop"
+                android:alpha="0.2"
+                app:layout_collapseMode="parallax"/>
+
+            <!-- PARALLAX LAYER 3: User Info Content -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingTop="80dp"
+                android:paddingBottom="24dp"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.2">
+
+                <!-- 1. AVATAR CONTAINER (Fixed Z-Index & Sizing) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/profileCard"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    app:cardCornerRadius="60dp"
+                    app:cardBackgroundColor="@color/earth_stone_grey"
+                    app:cardElevation="12dp"
+                    app:strokeColor="@color/nature_faded_gold"
+                    app:strokeWidth="2dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <!-- Ensure placeholder shows, but gets replaced by Glide -->
+                    <ImageView
+                        android:id="@+id/imageViewProfilePicture"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_person_black_24dp"
+                        app:tint="@color/nature_sand"/>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 2. CAMERA BUTTON (Overlapping) -->
+                <FrameLayout
+                    android:id="@+id/buttonChangePhoto"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/circle_accent_light"
+                    android:backgroundTint="@color/nature_faded_gold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:elevation="14dp"
+                    app:layout_constraintBottom_toBottomOf="@id/profileCard"
+                    app:layout_constraintEnd_toEndOf="@id/profileCard"
+                    android:translationX="-4dp"
+                    android:translationY="-4dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@android:drawable/ic_menu_camera"
+                        android:layout_gravity="center"
+                        app:tint="@color/earth_black_pearl"/>
+                </FrameLayout>
+
+                <!-- 3. TYPOGRAPHY -->
+                <TextView
+                    android:id="@+id/label_rank"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GUEST"
+                    android:textColor="@color/nature_faded_gold"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.2"
+                    android:fontFamily="sans-serif-black"
+                    android:layout_marginTop="24dp"
+                    app:layout_constraintTop_toBottomOf="@id/profileCard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:id="@+id/textViewUserFullName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Loading..."
+                    android:textColor="@color/nature_silk"
+                    android:textSize="28sp"
+                    android:fontFamily="serif"
+                    android:textStyle="bold"
+                    android:letterSpacing="-0.01"
+                    android:layout_marginTop="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/label_rank"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:id="@+id/textViewUserEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="email@example.com"
+                    android:textColor="@color/type_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/textViewUserFullName"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- 4. LOGOUT (Top Right) -->
+                <ImageButton
+                    android:id="@+id/buttonLogout"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@android:drawable/ic_lock_power_off"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    app:tint="@color/nature_terracotta"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginEnd="16dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"/>
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- 2. SCROLL CONTENT -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- MEMBERSHIP DETAILS CARD (The Form) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/earth_stone_grey"
+                android:padding="24dp"
+                android:layout_margin="16dp"
+                android:elevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="24dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="MEMBERSHIP"
+                        android:textColor="@color/nature_faded_gold"
+                        android:textSize="11sp"
+                        android:letterSpacing="0.2"
+                        android:textStyle="bold"/>
+
+                    <!-- EDIT BUTTON (Matches 'buttonEdit' in Java) -->
+                    <TextView
+                        android:id="@+id/buttonEdit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="EDIT"
+                        android:textColor="@color/nature_silk"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:padding="8dp"
+                        android:background="?attr/selectableItemBackground"/>
+                </LinearLayout>
+
+                <!-- FIELD 1: NAME -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Name"
+                        android:textColor="@color/type_secondary"
+                        android:textSize="12sp"/>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:id="@+id/textViewName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:paddingVertical="8dp"
+                            tools:text="Hareeshkar Ravi"/>
+                        <EditText
+                            android:id="@+id/editTextUserFullName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:paddingVertical="8dp"
+                            android:visibility="gone"/>
+                    </FrameLayout>
+                    <View android:id="@+id/edit_underline_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/nature_faded_gold"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <!-- FIELD 2: PHONE -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Phone"
+                        android:textColor="@color/type_secondary"
+                        android:textSize="12sp"/>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:id="@+id/textViewPhone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:paddingVertical="8dp"
+                            tools:text="+94 77 123 4567"/>
+                        <EditText
+                            android:id="@+id/editTextPhone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:inputType="phone"
+                            android:paddingVertical="8dp"
+                            android:visibility="gone"/>
+                    </FrameLayout>
+                    <View android:id="@+id/edit_underline_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/nature_faded_gold"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <!-- FIELD 3: DATE OF BIRTH -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Birthday"
+                        android:textColor="@color/type_secondary"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        android:id="@+id/textViewBirthdate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/nature_silk"
+                        android:textSize="16sp"
+                        android:paddingVertical="8dp"
+                        tools:text="15 Jan 1995"/>
+                </LinearLayout>
+
+                <!-- FIELD 4: NATIONALITY (Re-Added) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Country"
+                        android:textColor="@color/type_secondary"
+                        android:textSize="12sp"/>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:id="@+id/textViewNationality"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:paddingVertical="8dp"
+                            tools:text="Sri Lankan"/>
+                        <EditText
+                            android:id="@+id/editTextNationality"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:paddingVertical="8dp"
+                            android:inputType="textCapWords"
+                            android:visibility="gone"/>
+                    </FrameLayout>
+                    <View android:id="@+id/edit_underline_nationality"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/nature_faded_gold"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <!-- FIELD 5: ADDRESS (Re-Added) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Address"
+                        android:textColor="@color/type_secondary"
+                        android:textSize="12sp"/>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:id="@+id/textViewAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:paddingVertical="8dp"
+                            tools:text="123 Colombo St"/>
+                        <EditText
+                            android:id="@+id/editTextAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:textColor="@color/nature_silk"
+                            android:textSize="16sp"
+                            android:paddingVertical="8dp"
+                            android:inputType="textPostalAddress"
+                            android:visibility="gone"/>
+                    </FrameLayout>
+                    <View android:id="@+id/edit_underline_address"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/nature_faded_gold"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <!-- EDIT ACTION BUTTONS (Save/Cancel) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="end"
+                    android:layout_marginTop="24dp">
+
+                    <TextView
+                        android:id="@+id/buttonCancel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cancel"
+                        android:textColor="@color/nature_terracotta"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:padding="12dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/buttonSave"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Save"
+                        android:textColor="@color/nature_moss"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:padding="12dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- SECTION B: CONFIRMED STAYS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp">
+
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="20dp"
+                    android:background="@color/nature_faded_gold"
+                    android:layout_marginEnd="8dp"/>
+
+                    <TextView
+                        android:id="@+id/bookings_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Bookings"
+                        android:fontFamily="serif"
+                        android:textSize="22sp"
+                        android:textColor="@color/nature_silk"/>
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/bookings_frame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/bookingsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingHorizontal="16dp"
+                    tools:listitem="@layout/item_booking"
+                    tools:itemCount="1"/>
+
+                    <TextView
+                        android:id="@+id/textViewNoBookings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="No bookings."
+                        android:textColor="@color/type_secondary"
+                        android:textSize="14sp"
+                        android:gravity="center"
+                        android:padding="24dp"
+                        android:visibility="gone"/>
+            </FrameLayout>
+
+            <!-- SECTION C: EXPERIENCES -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="16dp">
+
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="20dp"
+                    android:background="@color/nature_moss"
+                    android:layout_marginEnd="8dp"/>
+
+                    <TextView
+                        android:id="@+id/services_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Activities"
+                        android:fontFamily="serif"
+                        android:textSize="22sp"
+                        android:textColor="@color/nature_silk"/>
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/services_frame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/serviceReservationsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingHorizontal="16dp"
+                    tools:listitem="@layout/item_service_reservation"
+                    tools:itemCount="1"/>
+
+                    <TextView
+                        android:id="@+id/textViewNoServices"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="No activities booked."
+                        android:textColor="@color/type_secondary"
+                        android:textSize="14sp"
+                        android:gravity="center"
+                        android:padding="32dp"
+                        android:visibility="gone"/>
+            </FrameLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- BACKEND SAFETY: Required hidden View so Java doesn't throw NPE on 'textInputLayoutUserFullName' -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutUserFullName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone">
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
